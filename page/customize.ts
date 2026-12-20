@@ -1,3 +1,4 @@
+import { classicThemeActive } from './classicui'
 import { fixGhostStripe } from './ghost-stripe'
 import { setCaretText, setHighlightMarkText } from './panel'
 import { setAnimation, setScrollParams } from './scroll'
@@ -53,8 +54,10 @@ const allSystemClasses = ['macos']
 const allVersionClasses = ['macos-26', 'macos-15']
 
 let candidateHeight = 28
+let lastDefaultTheme: DEFAULT_THEME = 'macOS 26'
 
 function setDefaultTheme(defaultTheme: DEFAULT_THEME) {
+  lastDefaultTheme = defaultTheme
   let systemClass = ''
   let versionClass = ''
   switch (defaultTheme) {
@@ -69,12 +72,18 @@ function setDefaultTheme(defaultTheme: DEFAULT_THEME) {
       candidateHeight = 30
       break
   }
+  // A Fcitx5 classic UI theme replaces the default look entirely.
+  const classic = classicThemeActive()
   for (const c of allSystemClasses) {
-    theme.classList.toggle(`fcitx-${c}`, c === systemClass)
+    theme.classList.toggle(`fcitx-${c}`, !classic && c === systemClass)
   }
   for (const c of allVersionClasses) {
-    theme.classList.toggle(`fcitx-${c}`, c === versionClass)
+    theme.classList.toggle(`fcitx-${c}`, !classic && c === versionClass)
   }
+}
+
+export function reapplyDefaultTheme() {
+  setDefaultTheme(lastDefaultTheme)
 }
 
 const ACCENT_COLOR = 'var(--accent-color)'

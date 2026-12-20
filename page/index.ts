@@ -1,6 +1,7 @@
 /// <reference path="./global.d.ts" />
 // @ts-expect-error parcel bundle-text prefix
 import * as css from 'bundle-text:./style.scss'
+import { setClassicTheme } from './classicui'
 import { HORIZONTAL, VERTICAL } from './constant'
 import { setStyle } from './customize'
 import { initDistribution } from './distribution'
@@ -98,6 +99,7 @@ export function initPanel(container: HTMLElement) {
   window.fcitx.setTheme = setTheme
   window.fcitx.setAccentColor = setAccentColor
   window.fcitx.setStyle = setStyle
+  window.fcitx.setClassicTheme = setClassicTheme
   window.fcitx.setWritingMode = setWritingMode
   window.fcitx.copyHTML = copyHTML
   window.fcitx.scrollKeyAction = scrollKeyAction

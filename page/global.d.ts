@@ -155,6 +155,8 @@ declare global {
     setTheme: (theme: 0 | 1 | 2) => void
     setAccentColor: (color: number | null | string) => void
     setStyle: (style: string) => void
+    // Fcitx5 classic UI theme: theme.conf text and image file name -> URL. Empty conf restores the default look.
+    setClassicTheme: (conf: string, files: Record<string, string>) => void
     setWritingMode: (mode: WRITING_MODE) => void
     copyHTML: () => void
     scrollKeyAction: (action: SCROLL_KEY_ACTION) => void
